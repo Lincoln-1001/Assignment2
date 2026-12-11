@@ -1,0 +1,56 @@
+{
+  "info": {
+    "name": "CMSC 426 Activity 2 - Hikers API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "hikerId",
+      "value": "PASTE_REAL_HIKER_ID_HERE"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get All Hikers",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/hikers"
+      }
+    },
+    {
+      "name": "Get One Hiker",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/hikers/{{hikerId}}"
+      }
+    },
+    {
+      "name": "Update Hiker (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Tom\",\n  \"rank\": 5,\n  \"available\": true,\n  \"lv\": 1,\n  \"first_name\": \"Tom\",\n  \"last_name\": \"Gysera\",\n  \"position\": \"Assistant Professor\"\n}"
+        },
+        "url": "{{baseUrl}}/hikers/{{hikerId}}"
+      }
+    },
+    {
+      "name": "Delete Hiker",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/hikers/{{hikerId}}"
+      }
+    }
+  ]
+}
